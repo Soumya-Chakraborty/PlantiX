@@ -1,0 +1,136 @@
+<resources>
+    <string name="app_name">PlantiX</string>
+    
+    <!-- Home Screen -->
+    <string name="app_subtitle">Potato Disease Detector</string>
+    <string name="home_card_title">Identify Potato Leaf Diseases</string>
+    <string name="home_card_subtitle">Take a clear photo of a single leaf for the most accurate result.</string>
+    <string name="model_settings_title">Model Settings</string>
+    <string name="model_settings_label">Disease Model</string>
+    <string name="model_settings_info">Input: %1$dx%2$d x%3$d • %4$s • Classes: %5$d</string>
+    <string name="model_settings_empty">No models found in assets.</string>
+    <string name="close">Close</string>
+    <string name="model_settings_refresh">Refresh models</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_subtitle">Photo checks</string>
+    <string name="diagnostics_tip_light">Use bright, even light and avoid harsh shadows.</string>
+    <string name="diagnostics_tip_single_leaf">Capture a single leaf; keep the background simple.</string>
+    <string name="diagnostics_tip_focus">Hold steady so the leaf is in sharp focus.</string>
+    <string name="diagnostics_tip_fill_frame">Fill most of the frame with the leaf.</string>
+    <string name="diagnostics_consensus_low">Models did not strongly agree. Try another photo.</string>
+    <string name="diagnostics_consensus_ok">Models show good agreement for this result.</string>
+    <string name="diagnostics_quality_title">Confidence meter</string>
+    <string name="diagnostics_quality_desc">Higher means the models agreed more strongly.</string>
+    <string name="diagnostics_model_version">Model version: %1$s</string>
+    <string name="gov_help_title">Government Help (India)</string>
+    <string name="gov_help_subtitle">Trusted official resources</string>
+    <string name="gov_help_kcc_title">Kisan Call Center (KCC)</string>
+    <string name="gov_help_kcc_desc">Toll-free: 1800-180-1551 or 1551. Available 6:00 AM–10:00 PM, all days. Get local-language advice.</string>
+    <string name="gov_help_pmkisan_title">PM-KISAN</string>
+    <string name="gov_help_pmkisan_desc">Income support of ₹6,000 per year in three installments for eligible landholding farmer families. Official portal: pmkisan.gov.in</string>
+    <string name="gov_help_pmfby_title">PMFBY (Crop Insurance)</string>
+    <string name="gov_help_pmfby_desc">National crop insurance scheme. Official portal: pmfby.gov.in</string>
+    <string name="gov_help_enam_title">e-NAM</string>
+    <string name="gov_help_enam_desc">National Agriculture Market for transparent price discovery and trading. Official portal: enam.gov.in</string>
+    <string name="gov_help_suvidha_title">Kisan Suvidha App</string>
+    <string name="gov_help_suvidha_desc">Official app for crop-related advisories. Download via mkisan.gov.in</string>
+    <string name="gov_help_actions_title">Quick actions</string>
+    <string name="gov_help_actions_desc">Call Kisan Call Center or visit the official portals listed above for eligibility and updates.</string>
+    <string name="treatment_disclaimer_india">Use only labeled products and follow local agricultural guidance or advice from KVKs or the Kisan Call Center.</string>
+    <string name="result_explore_title">Explore next steps</string>
+    <string name="result_chart_title">Confidence chart</string>
+    <string name="about_privacy_title">About &amp; Privacy</string>
+    <string name="about_title">About PlantiX</string>
+    <string name="about_body">PlantiX helps identify potato leaf diseases using on-device machine learning. Images are processed locally on your phone.</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_body">Your photos are not uploaded to any server by this app. No account is required. You stay in control of your data.</string>
+    <string name="copyright_line">© Soumya Chakraborty</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_grid_toggle">Toggle grid</string>
+    <string name="btn_take_photo">Take Photo</string>
+    <string name="btn_upload_gallery">Upload from Gallery</string>
+    <string name="cd_app_logo">PlantiX app logo</string>
+    <string name="cd_camera_icon">Camera icon</string>
+    <string name="cd_gallery_icon">Gallery icon</string>
+    
+    <!-- Camera Screen -->
+    <string name="cd_capture_button">Capture photo button</string>
+    <string name="cd_camera_preview">Camera preview</string>
+    <string name="cd_flash_toggle">Toggle flash</string>
+    
+    <!-- Result Screen -->
+    <string name="btn_analyze_another">Analyze Another</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_share">Share Result</string>
+    <string name="result_title">Analysis</string>
+    <string name="error_title">We couldn’t analyze this photo</string>
+    <string name="care_guide_title">Care Guide</string>
+    <string name="care_guide_show">Show details</string>
+    <string name="care_guide_hide">Hide details</string>
+    <string name="care_guide_immediate">Immediate steps</string>
+    <string name="care_guide_prevention">Prevention</string>
+    <string name="care_guide_followup">Follow-up plan</string>
+
+    <string name="care_early_summary">Early blight can spread fast in warm, humid conditions. Act quickly to limit leaf damage.</string>
+    <string name="care_early_step1">Remove heavily infected leaves to slow spread.</string>
+    <string name="care_early_step2">Apply a labeled fungicide for early blight.</string>
+    <string name="care_early_step3">Water at the base to keep foliage dry.</string>
+    <string name="care_early_prev1">Rotate crops and avoid planting potatoes in the same spot yearly.</string>
+    <string name="care_early_prev2">Space plants for airflow and prune lower leaves.</string>
+    <string name="care_early_prev3">Use clean tools and remove plant debris.</string>
+    <string name="care_early_follow1">Re-check leaves in 3–5 days for new spots.</string>
+    <string name="care_early_follow2">Repeat treatment per label if symptoms persist.</string>
+
+    <string name="care_late_summary">Late blight is aggressive and can destroy foliage quickly. Treat immediately.</string>
+    <string name="care_late_step1">Isolate or remove infected plants if possible.</string>
+    <string name="care_late_step2">Apply a late-blight-labeled fungicide promptly.</string>
+    <string name="care_late_step3">Avoid overhead watering and reduce leaf wetness.</string>
+    <string name="care_late_prev1">Use certified seed and resistant varieties when available.</string>
+    <string name="care_late_prev2">Keep foliage dry and improve airflow.</string>
+    <string name="care_late_prev3">Destroy infected plant material and tubers.</string>
+    <string name="care_late_follow1">Inspect daily during wet weather.</string>
+    <string name="care_late_follow2">Contact local extension for current control guidance.</string>
+
+    <string name="care_healthy_summary">Your plant appears healthy. Keep it thriving with consistent care.</string>
+    <string name="care_healthy_step1">Continue regular watering and feeding.</string>
+    <string name="care_healthy_step2">Remove any yellowing leaves as they age.</string>
+    <string name="care_healthy_prev1">Monitor weekly for early signs of disease.</string>
+    <string name="care_healthy_prev2">Maintain good spacing and airflow.</string>
+    <string name="care_healthy_follow1">Check again in 7–10 days.</string>
+
+    <string name="care_unknown_summary">We couldn’t match this to a known condition.</string>
+    <string name="care_unknown_step1">Try a clearer photo of a single leaf in good light.</string>
+    <string name="care_unknown_prev1">Avoid wet foliage and keep plants well spaced.</string>
+    <string name="care_unknown_follow1">If symptoms persist, consult a local expert.</string>
+    <string name="analyzing_leaf">Analyzing leaf…</string>
+    <string name="cd_leaf_image">Captured potato leaf image</string>
+    <string name="confidence_format">Confidence: %.1f%%</string>
+    <string name="disease_details">Disease Details</string>
+    <string name="recommended_action">Recommended Action</string>
+    <string name="all_predictions">All Predictions</string>
+    <string name="no_prediction">No prediction available</string>
+    <string name="no_details_available">No additional details available for this prediction.</string>
+    
+    <!-- Disease Information -->
+    <string name="disease_early_blight">Early Blight</string>
+    <string name="disease_late_blight">Late Blight</string>
+    <string name="disease_healthy">Healthy</string>
+    
+    <string name="desc_early_blight">Early blight is a common disease of potato caused by the fungus Alternaria solani. It causes small, dark spots on leaves, often with concentric rings.</string>
+    <string name="desc_late_blight">Late blight is a serious disease caused by Phytophthora infestans. It causes water-soaked spots on leaves that rapidly enlarge and turn brown.</string>
+    <string name="desc_healthy">The plant appears healthy. No signs of disease detected.</string>
+    
+    <string name="treatment_early_blight">Apply fungicides containing chlorothalonil or mancozeb. Ensure proper spacing between plants for air circulation. Remove infected leaves.</string>
+    <string name="treatment_late_blight">Apply fungicides containing copper or mefenoxam. Destroy infected tubers and plants immediately to prevent spread. Use resistant varieties.</string>
+    <string name="treatment_healthy">Continue regular monitoring and maintain good watering and fertilization practices.</string>
+    
+    <!-- Errors -->
+    <string name="error_camera_permission">Camera permission is required to take photos</string>
+    <string name="error_capture_failed">Capture failed: %s</string>
+    <string name="error_generic">An error occurred. Please try again.</string>
+    <string name="error_not_leaf">Not a potato leaf. Please upload a clear potato leaf photo.</string>
+    
+    <!-- Share -->
+    <string name="share_title">Share Disease Detection Result</string>
+    <string name="share_text">PlantiX detected: %1$s with %2$.1f%% confidence.\n\n%3$s</string>
+</resources>
