@@ -21,7 +21,7 @@ fun ConfidenceBar(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.primary
 ) {
-    var animatedProgress by remember { mutableStateOf(0f) }
+    var animatedProgress by remember { mutableFloatStateOf(0f) }
     
     LaunchedEffect(confidence) {
         animate(
@@ -51,7 +51,7 @@ fun ConfidenceBar(
         }
         Spacer(modifier = Modifier.height(4.dp))
         LinearProgressIndicator(
-            progress = animatedProgress,
+            progress = { animatedProgress },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp),

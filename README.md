@@ -1,37 +1,83 @@
 # PlantiX
 
-PlantiX is an Android application designed to detect plant diseases using machine learning. It leverages an on-device TensorFlow Lite model to classify plant health status in real-time.
+[![Android CI](https://github.com/Soumya-Chakraborty/PlantiX/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Soumya-Chakraborty/PlantiX/actions/workflows/android-ci.yml)
+[![CodeQL](https://github.com/Soumya-Chakraborty/PlantiX/actions/workflows/codeql.yml/badge.svg)](https://github.com/Soumya-Chakraborty/PlantiX/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF)](https://kotlinlang.org)
+[![Min SDK](https://img.shields.io/badge/Min%20SDK-24-blue)](app/build.gradle.kts)
+[![Target SDK](https://img.shields.io/badge/Target%20SDK-36-blue)](app/build.gradle.kts)
 
-## Features
+Production-ready Android app for on-device plant disease detection using TensorFlow Lite and Jetpack Compose.
 
-- **Real-time Disease Detection**: Capture or select images of plant leaves to instantly analyze their health.
-- **Offline Capability**: Uses an embedded TFLite model, requiring no internet connection for inference.
-- **Simple UI**: Easy-to-use interface for quick diagnosis.
+## Why PlantiX
+- Real-time leaf disease analysis from camera or gallery
+- Fully offline inference (no network required for prediction)
+- Production-hardened release configuration (minification, resource shrinking, lint gates)
+- Repository-grade engineering standards (CI, templates, security policy, contribution workflow)
 
-## Supported Classes
-
-The current model is trained to detect the following conditions:
-- **Early Blight**
-- **Late Blight**
-- **Healthy**
+## Supported Disease Classes
+- Early Blight
+- Late Blight
+- Healthy
 
 ## Tech Stack
+- Kotlin
+- Jetpack Compose (UI)
+- AndroidX Navigation
+- CameraX
+- TensorFlow Lite (on-device inference)
+- Gradle Kotlin DSL
 
-- **Language**: Kotlin
-- **ML Framework**: TensorFlow Lite
-- **UI**: Android XML / Jetpack Compose (Inferred)
-- **Architecture**: MVVM (Inferred)
+## Project Structure
+- `app/src/main/java/com/example/plantix` app source
+- `app/src/main/assets` TensorFlow Lite models and labels
+- `.github/workflows` CI and security workflows
+- `app/proguard-rules.pro` release shrinker rules
 
-## Setup
+## Quick Start
+1. Clone the repository.
+2. Open it in Android Studio.
+3. Let Gradle sync finish.
+4. Run on Android device/emulator (API 24+).
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Soumya-Chakraborty/PlantiX.git
-   ```
-2. Open the project in **Android Studio**.
-3. Let Gradle sync and build the project.
-4. Run the app on an Android device or emulator.
+```bash
+git clone https://github.com/Soumya-Chakraborty/PlantiX.git
+cd PlantiX
+./gradlew --no-daemon --stacktrace :app:assembleDebug
+```
+
+## Quality Gates
+Run before opening a pull request:
+
+```bash
+./gradlew --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleRelease
+```
+
+## Production Build Notes
+- `release` build type uses:
+  - `minifyEnabled=true`
+  - `shrinkResources=true`
+  - `debuggable=false`
+- Cleartext traffic is disabled in manifest.
+- Backup/data extraction behavior is explicitly restricted.
+- Runtime logging is gated for release safety.
+
+## Repository Standards
+This repository includes:
+- CI pipeline: `.github/workflows/android-ci.yml`
+- Code scanning: `.github/workflows/codeql.yml`
+- Dependency automation: `.github/dependabot.yml`
+- Contribution process: `CONTRIBUTING.md`
+- Security reporting policy: `SECURITY.md`
+- Conduct and collaboration rules: `CODE_OF_CONDUCT.md`
+- Changelog discipline: `CHANGELOG.md`
+
+## Contributing
+See `CONTRIBUTING.md` for setup, branch flow, and PR requirements.
+
+## Security
+See `SECURITY.md` for vulnerability reporting.
 
 ## License
-
-[Add License Here]
+MIT License. See `LICENSE`.

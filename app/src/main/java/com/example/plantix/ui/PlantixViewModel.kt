@@ -6,11 +6,13 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.plantix.ml.DiseaseClassifier
 import com.example.plantix.ml.Prediction
+import com.example.plantix.utils.LocalLogger
 import com.example.plantix.utils.Result
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class PlantixViewModel(application: Application) : AndroidViewModel(application) {
@@ -31,30 +33,36 @@ class PlantixViewModel(application: Application) : AndroidViewModel(application)
             try {
                 when (val result = classifier.classify(bitmap)) {
                     is Result.Success -> {
-                        _uiState.value = _uiState.value.copy(
+                        _uiState.update {
+                            it.copy(
                             predictions = result.data,
                             isLoading = false,
                             error = null
                         )
+                        }
                     }
                     is Result.Error -> {
-                        _uiState.value = _uiState.value.copy(
+                        _uiState.update {
+                            it.copy(
                             predictions = emptyList(),
                             isLoading = false,
                             error = result.message ?: "An error occurred while analyzing the image"
                         )
+                        }
                     }
                     is Result.Loading -> {
                         // Already in loading state
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
-                _uiState.value = _uiState.value.copy(
-                    predictions = emptyList(),
-                    isLoading = false,
-                    error = "An unexpected error occurred. Please try again."
-                )
+                LocalLogger.e("PlantixViewModel", "Unexpected classification failure", e)
+                _uiState.update {
+                    it.copy(
+                        predictions = emptyList(),
+                        isLoading = false,
+                        error = "An unexpected error occurred. Please try again."
+                    )
+                }
             }
         }
     }

@@ -3,7 +3,7 @@ package com.example.plantix.ml
 import android.content.Context
 import android.content.res.AssetFileDescriptor
 import android.graphics.Bitmap
-import android.util.Log
+import com.example.plantix.utils.LocalLogger
 import com.example.plantix.utils.Result
 import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
@@ -64,7 +64,7 @@ class LeafGateClassifier(
                 outputClasses = labels.size.coerceAtLeast(1)
             }
 
-            Log.d(
+            LocalLogger.d(
                 logTag,
                 "Gate model loaded: $modelPath, labels=${labels.size}, " +
                     "inputShape=${inputShape?.contentToString()}, inputType=$inputDataType, " +
@@ -73,7 +73,7 @@ class LeafGateClassifier(
             isInitialized = true
             initializationError = null
         } catch (e: Exception) {
-            Log.e(logTag, "Failed to initialize gate model", e)
+            LocalLogger.e(logTag, "Failed to initialize gate model", e)
             isInitialized = false
             initializationError = e
         }
@@ -99,10 +99,10 @@ class LeafGateClassifier(
                 val score01 = plantScore(output01[0])
                 val scoreM11 = plantScore(outputM11[0])
                 if (scoreM11 > score01) {
-                    Log.d(logTag, "Preprocess picked: -1..1 (score=$scoreM11)")
+                    LocalLogger.d(logTag, "Preprocess picked: -1..1 (score=$scoreM11)")
                     outputM11
                 } else {
-                    Log.d(logTag, "Preprocess picked: 0..1 (score=$score01)")
+                    LocalLogger.d(logTag, "Preprocess picked: 0..1 (score=$score01)")
                     output01
                 }
             } else {
@@ -112,7 +112,7 @@ class LeafGateClassifier(
             val score = plantScore(outputArray[0])
             Result.Success(score >= minPlantScore)
         } catch (e: Exception) {
-            Log.e(logTag, "Gate classification failed", e)
+            LocalLogger.e(logTag, "Gate classification failed", e)
             Result.Error(e, "Failed to analyze the image.")
         }
     }

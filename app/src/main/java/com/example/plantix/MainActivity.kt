@@ -26,25 +26,22 @@ import com.example.plantix.ui.ResultScreen
 import com.example.plantix.ui.theme.PlantiXTheme
 
 class MainActivity : ComponentActivity() {
-    
     private val viewModel: PlantixViewModel by viewModels()
+    private var pendingCameraNavigation: (() -> Unit)? = null
 
     private val cameraPermissionRequest =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            if (!isGranted) {
+            if (isGranted) {
+                pendingCameraNavigation?.invoke()
+                pendingCameraNavigation = null
+            } else {
                 Toast.makeText(this, "Camera permission required", Toast.LENGTH_SHORT).show()
+                pendingCameraNavigation = null
             }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
-        // Request camera permission on launch for simplicity, or handle in UI
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            cameraPermissionRequest.launch(Manifest.permission.CAMERA)
-        }
 
         setContent {
             PlantiXTheme {
@@ -62,7 +59,11 @@ class MainActivity : ComponentActivity() {
                     }
                     composable("home") {
                         HomeScreen(
-                            onTakePhoto = { navController.navigate("camera") },
+                            onTakePhoto = {
+                                ensureCameraPermission {
+                                    navController.navigate("camera")
+                                }
+                            },
                             onImageSelected = { bitmap ->
                                 viewModel.onImageCaptured(bitmap)
                                 navController.navigate("result")
@@ -126,5 +127,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun ensureCameraPermission(onGranted: () -> Unit) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            onGranted()
+            return
+        }
+
+        pendingCameraNavigation = onGranted
+        cameraPermissionRequest.launch(Manifest.permission.CAMERA)
     }
 }

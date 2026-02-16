@@ -1,10 +1,6 @@
 package com.example.plantix.ui
 
-import android.Manifest
-import android.content.Context
 import android.graphics.Bitmap
-import android.net.Uri
-import android.util.Log
 import android.view.ViewGroup
 import android.view.MotionEvent
 import androidx.camera.core.CameraSelector
@@ -13,7 +9,6 @@ import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.CameraController
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,7 +31,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.AndroidView
@@ -52,9 +46,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.plantix.R
-import com.example.plantix.utils.LocalLogger
 import com.example.plantix.utils.BitmapUtils
+import com.example.plantix.utils.LocalLogger
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
@@ -129,7 +124,7 @@ fun CameraScreen(
                             )
                             cameraControl = camera.cameraControl
                         } catch (exc: Exception) {
-                            Log.e("CameraScreen", "Use case binding failed", exc)
+                            LocalLogger.e("CameraScreen", "Use case binding failed", exc)
                         }
                     }, executor)
 
@@ -311,10 +306,8 @@ fun CameraScreen(
                     .background(color = MaterialTheme.colorScheme.surface.copy(alpha = 0.0f))
                     .clickable {
                         val imgCapture = imageCapture ?: return@clickable
-                        val photoFile = File(
-                            context.externalCacheDir,
-                            "plantix_${System.currentTimeMillis()}.jpg"
-                        )
+                        val photoParent = context.externalCacheDir ?: context.cacheDir
+                        val photoFile = File(photoParent, "plantix_${System.currentTimeMillis()}.jpg")
 
                         val outputOptions = ImageCapture.OutputFileOptions.Builder(photoFile).build()
 

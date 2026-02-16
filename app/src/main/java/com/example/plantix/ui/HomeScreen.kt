@@ -74,7 +74,7 @@ fun HomeScreen(
         stringResource(R.string.diagnostics_tip_focus),
         stringResource(R.string.diagnostics_tip_fill_frame)
     )
-    var tipIndex by remember { mutableStateOf(0) }
+    var tipIndex by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
             delay(4500)

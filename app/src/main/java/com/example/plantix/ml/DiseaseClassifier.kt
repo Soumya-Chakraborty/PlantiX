@@ -3,9 +3,8 @@ package com.example.plantix.ml
 import android.content.Context
 import android.content.res.AssetFileDescriptor
 import android.graphics.Bitmap
-import android.util.Log
-import com.example.plantix.utils.Result
 import com.example.plantix.utils.LocalLogger
+import com.example.plantix.utils.Result
 import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
 import java.io.BufferedReader
@@ -51,7 +50,7 @@ class DiseaseClassifier(
                 val runtime = buildRuntime(interpreter)
 
                 if (runtime.outputClasses != labels.size || runtime.inputHeight <= 0 || runtime.inputWidth <= 0) {
-                    Log.w(
+                    LocalLogger.w(
                         logTag,
                         "Skipping $modelPath: output classes ${runtime.outputClasses} " +
                             "!= labels ${labels.size}"
@@ -75,7 +74,7 @@ class DiseaseClassifier(
                 usedModels += 1
                 interpreter.close()
             } catch (e: Exception) {
-                Log.e(logTag, "Failed to run model $modelPath", e)
+                LocalLogger.e(logTag, "Failed to run model $modelPath", e)
             }
         }
 
@@ -94,7 +93,7 @@ class DiseaseClassifier(
         val avgConfidence = averaged[winner]
 
         if (voteShare < minAgreementRatio || avgConfidence < minAvgConfidence) {
-            Log.w(
+            LocalLogger.w(
                 logTag,
                 "No approved result: voteShare=$voteShare avgConfidence=$avgConfidence"
             )
@@ -130,7 +129,7 @@ class DiseaseClassifier(
             labels = loadLabels(context, resolvedLabelPath)
             labels
         } catch (e: Exception) {
-            Log.e(logTag, "Failed to load labels", e)
+            LocalLogger.e(logTag, "Failed to load labels", e)
             emptyList()
         }
     }
@@ -208,10 +207,10 @@ class DiseaseClassifier(
             val max0255 = output0255.maxOrNull() ?: 0f
 
             if (max0255 > max01) {
-                Log.d(logTag, "Preprocess picked: 0..255 (max=$max0255)")
+                LocalLogger.d(logTag, "Preprocess picked: 0..255 (max=$max0255)")
                 output0255
             } else {
-                Log.d(logTag, "Preprocess picked: 0..1 (max=$max01)")
+                LocalLogger.d(logTag, "Preprocess picked: 0..1 (max=$max01)")
                 output01
             }
         } else {
