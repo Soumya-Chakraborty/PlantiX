@@ -41,7 +41,7 @@ tensorflow-lite-task-vision = { group = "org.tensorflow", name = "tensorflow-lit
 tensorflow-lite-gpu = { group = "org.tensorflow", name = "tensorflow-lite-gpu-delegate-plugin", version = "0.4.4" }
 
 # ExifInterface
-androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version = "1.3.7" }
+androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version = "1.4.2" }
 
 
 # Coil
