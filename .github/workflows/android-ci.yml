@@ -34,7 +34,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Verify Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
+        uses: gradle/actions/wrapper-validation@v6
 
       - name: Lint, unit tests, and release assemble
         run: ./gradlew --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleRelease
